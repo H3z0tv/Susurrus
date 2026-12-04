@@ -11,6 +11,7 @@ local Localization = ns.Localization or require("Susurrus.Locale.Localization")
 local NativeTabToggle = ns.ContactsListNativeTabToggle or require("Susurrus.UI.ContactsList.NativeTabToggle")
 local TabLayout = ns.ContactsListTabLayout or require("Susurrus.UI.ContactsList.TabLayout")
 local applyColorTexture = UIHelpers.applyColorTexture
+local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
 
 -- Whispers/Groups(/Channels/Requests) tabs. They hang below the window's bottom-left
 -- edge, each at its natural width (like the game's own window tabs), so the
@@ -33,6 +34,8 @@ local SURFACE_TINT = { 1, 1, 1, 0.04 }
 local HANG_LEFT_OFFSET = 8
 local HANG_SPACING = 2
 local HANG_EDGES = { top = false, left = true, right = true, bottom = true }
+-- Compact layout: the tabs stand on top of the window instead.
+local TOP_EDGES = { top = true, left = true, right = true, bottom = false }
 
 -- One tab: hover fill, centred label, accent underline, badge, then its own
 -- surface, tint and outline. The Requests badge is dim so a stranger's message never
@@ -63,7 +66,7 @@ local function createTab(factory, frame, textKey, mode, rawLabel)
   tint:SetAllPoints(btn)
   -- Outlined like the window (same hairline helper and colour) on the
   -- left, right and bottom; the open top hangs from the window's edge.
-  local border = UIHelpers.createBorderBox(btn, Theme.COLORS.window_border, Theme.LAYOUT.DIVIDER_THICKNESS, "OVERLAY", HANG_EDGES)
+  local border = UIHelpers.createBorderBox(btn, Theme.COLORS.window_border, Theme.LAYOUT.DIVIDER_THICKNESS, "OVERLAY", ChatLayout.TabsOnTop() and TOP_EDGES or HANG_EDGES)
 
   return {
     mode = mode,
@@ -158,8 +161,14 @@ function TabToggle.Create(factory, parent, options)
   local window = options.windowFrame or parent
   local frame = factory.CreateFrame("Frame", nil, parent)
   frame:SetHeight(TAB_HEIGHT)
-  frame:SetPoint("TOPLEFT", window, "BOTTOMLEFT", HANG_LEFT_OFFSET, 0)
-  frame:SetPoint("TOPRIGHT", window, "BOTTOMRIGHT", 0, 0)
+  local onTop = ChatLayout.TabsOnTop()
+  if onTop then
+    frame:SetPoint("BOTTOMLEFT", window, "TOPLEFT", HANG_LEFT_OFFSET, 0)
+    frame:SetPoint("BOTTOMRIGHT", window, "TOPRIGHT", 0, 0)
+  else
+    frame:SetPoint("TOPLEFT", window, "BOTTOMLEFT", HANG_LEFT_OFFSET, 0)
+    frame:SetPoint("TOPRIGHT", window, "BOTTOMRIGHT", 0, 0)
+  end
 
   local byMode = {
     whispers = createTab(factory, frame, "Whispers", "whispers"),
@@ -213,7 +222,7 @@ function TabToggle.Create(factory, parent, options)
 
   -- TabLayout applies the shown state through toggle.setShown, so the
   -- clamp follows it.
-  local applyClamp = TabLayout.BindClamp(window, TAB_HEIGHT)
+  local applyClamp = TabLayout.BindClamp(window, TAB_HEIGHT, onTop)
   local setShown = toggle.setShown
   toggle.setShown = function(shown)
     setShown(shown)

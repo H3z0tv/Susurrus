@@ -7,7 +7,7 @@ local Protocol = ns.MessageReactionProtocol or require("Susurrus.Model.MessageRe
 
 -- A long whisper goes out as several whispers sharing one wire id. Part 1
 -- pairs through the usual identity payload; the rest pair through one
--- manifest on the same WMRX prefix:
+-- manifest on the same SUSRX prefix:
 --
 --   1|P|<wireId>|<n>|<fp2>,<fp3>,...|<joins>
 --

@@ -34,9 +34,15 @@ function ComposerLaunchers.Create(factory, pane, input, options)
       emojiPicker:toggle()
     end,
   })
-  emojiButton.icon:SetTexture(ReactionAssets.TEXTURE)
-  local emojiCoords = ReactionAssets.GetTexCoords("wink")
-  emojiButton.icon:SetTexCoord(emojiCoords[1], emojiCoords[2], emojiCoords[3], emojiCoords[4])
+  -- A plain line smiley in the button grey, accent coloured on hover.
+  emojiButton.icon:SetTexture(Theme.TEXTURES.emote_icon)
+  emojiButton.icon:SetTexCoord(0, 1, 0, 1)
+  local paintEmojiButton = emojiButton.paint
+  function emojiButton.paint(hovered)
+    paintEmojiButton(hovered)
+    UIHelpers.applyVertexColor(emojiButton.icon, hovered and Theme.COLORS.accent or quickReplyIconColor())
+  end
+  emojiButton.paint(false)
 
   local quickReplyButton = LauncherButton.Create(factory, pane, {
     tooltip = "Quick replies",

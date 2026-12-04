@@ -367,7 +367,6 @@ local TraditionalChinese = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "請求",
   ["Put whispers from strangers in Requests"] = "將陌生人的密語放入請求",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "來自非好友、非公會成員、非隊友玩家的密語會安靜地留在「請求」分頁：無聲音、無彈出視窗、無計數。",
   ["Not a friend, guildmate or group member."] = "不是好友、公會成員或隊友。",
   ["Accept"] = "接受",
   ["Delete"] = "刪除",
@@ -475,6 +474,18 @@ local TraditionalChinese = {
   ["%d older messages were skipped because of your Message Retention setting."] = "由於訊息保留設定，已略過 %d 則較早的訊息。",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "你的紀錄非常大，因此每個聊天只包含最新的 50 則訊息。",
   ["Could not create the export."] = "無法建立匯出內容。",
+  ["Layout"] = "版面",
+  ["Names"] = "名字",
+  ["Portraits"] = "頭像",
+  ["Compact"] = "精簡",
+  ["The full chat list with names, and messages without portraits."] = "有名字的完整聊天清單，訊息不顯示頭像。",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "窄的聊天圖示欄，每組訊息開頭顯示職業頭像。",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "窄的聊天圖示欄，分頁在視窗上方，時間顯示在右側。",
+  ["Reload the interface now to apply the new layout?"] = "現在重新載入介面以套用新版面？",
+  ["Pick a layout, fonts, size and window opacity."] = "選擇版面、字型、大小與視窗不透明度。",
+  ["Notify for message requests"] = "訊息請求提醒",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "請求中的密語會像一般密語一樣播放音效、顯示彈窗並計入圖示角標。關閉後請求將靜默等待。",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "非好友、公會成員或隊伍成員的玩家傳來的密語會進入請求分頁。",
 }
 
 ns.Locale_zhTW = TraditionalChinese

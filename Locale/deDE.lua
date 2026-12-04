@@ -367,7 +367,6 @@ local German = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "Anfragen",
   ["Put whispers from strangers in Requests"] = "Flüstern von Fremden unter Anfragen ablegen",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "Flüsternachrichten von Spielern, die weder Freunde noch Gilden- oder Gruppenmitglieder sind, warten still im Tab „Anfragen“: kein Ton, kein Pop-up, kein Zähler.",
   ["Not a friend, guildmate or group member."] = "Kein Freund, Gildenmitglied oder Gruppenmitglied.",
   ["Accept"] = "Annehmen",
   ["Delete"] = "Löschen",
@@ -475,6 +474,18 @@ local German = {
   ["%d older messages were skipped because of your Message Retention setting."] = "%d ältere Nachrichten wurden wegen deiner Einstellung zur Nachrichtenspeicherung übersprungen.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "Dein Verlauf ist sehr groß, daher sind nur die neuesten 50 Nachrichten jedes Chats enthalten.",
   ["Could not create the export."] = "Der Export konnte nicht erstellt werden.",
+  ["Layout"] = "Layout",
+  ["Names"] = "Namen",
+  ["Portraits"] = "Porträts",
+  ["Compact"] = "Kompakt",
+  ["The full chat list with names, and messages without portraits."] = "Die volle Chatliste mit Namen, Nachrichten ohne Porträts.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "Eine schmale Spalte mit Chat-Symbolen und ein Klassenporträt am Anfang jedes Nachrichtenblocks.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "Eine schmale Spalte mit Chat-Symbolen, Tabs oben am Fenster und Uhrzeiten rechts.",
+  ["Reload the interface now to apply the new layout?"] = "Die Oberfläche jetzt neu laden, um das neue Layout anzuwenden?",
+  ["Pick a layout, fonts, size and window opacity."] = "Layout, Schriftarten, Größe und Fensterdeckkraft wählen.",
+  ["Notify for message requests"] = "Bei Nachrichtenanfragen benachrichtigen",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "Ein Flüstern in Anfragen spielt den Ton, zeigt die Vorschau und zählt im Symbol-Abzeichen wie jedes Flüstern. Aus, damit Anfragen still warten.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "Flüstern von Spielern, die nicht deine Freunde, Gildenmitglieder oder Gruppenmitglieder sind, landen im Tab Anfragen.",
 }
 
 ns.Locale_deDE = German

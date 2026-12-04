@@ -63,7 +63,7 @@ function Bootstrap.Initialize(factory, options)
   if accountState.settings.showGroupChats == nil then
     accountState.settings.showGroupChats = true
   end
-  -- Brand-new installs start on the default HUD (Off) and theme (Midnight)
+  -- Brand-new installs start on the default HUD (Off) and theme (Nightfall)
   -- with whispers hidden from default chat.
   -- Upgraders keep what they had.
   if freshInstall then
@@ -71,6 +71,49 @@ function Bootstrap.Initialize(factory, options)
     accountState.settings.hudStyle = Hud.DefaultStyle()
     accountState.settings.themePreset = Hud.DefaultPreset()
   end
+  -- 0.3.0 redesign, once per account: the Nightfall theme, line-style chat
+  -- and the messenger's own window style. Anyone can switch back in
+  -- Appearance afterwards; this never runs again.
+  if (tonumber(accountState.settings.designVersion) or 0) < 3 then
+    if not freshInstall then
+      accountState.settings.themePreset = Hud.DefaultPreset()
+      accountState.settings.hudStyle = Hud.DefaultStyle()
+    end
+    accountState.settings.designVersion = 3
+  end
+  -- 0.3.1: Susurrus got its own addon channel. "Uses SC" marks saved before
+  -- then may belong to players of another addon, so clear them once; real
+  -- Susurrus users are marked again as soon as they type, react or read a
+  -- message.
+  if (tonumber(accountState.settings.peerProtocol) or 0) < 2 then
+    for _, conversation in pairs(accountState.conversations or {}) do
+      if type(conversation) == "table" then
+        conversation.peerHasAddon = nil
+        conversation.addonHintSent = nil
+      end
+    end
+    accountState.settings.peerProtocol = 2
+  end
+  -- Layout (Settings > Appearance): each character starts with the chat list
+  -- the chosen layout wants (names list or icon column) the first time it
+  -- loads that layout; dragging it open or shut afterwards sticks.
+  do
+    local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
+    local layout = ChatLayout.Normalize(accountState.settings.chatLayout)
+    accountState.settings.chatLayout = layout
+    if type(characterState) == "table" and characterState.chatLayoutApplied ~= layout then
+      characterState.window = characterState.window or {}
+      characterState.window.contactsCollapsed = ChatLayout.StartsCollapsed(layout)
+      characterState.chatLayoutApplied = layout
+      characterState.designVersion = 3
+    end
+  end
+  -- 0.3.0 has a single look: Nightfall, line-style chat, the messenger's own
+  -- window style. Older saves that picked something else are moved to it.
+  accountState.settings.themePreset = Hud.DefaultPreset()
+  accountState.settings.hudStyle = Hud.DefaultStyle()
+  accountState.settings.chatBubbles = nil
+  accountState.settings.bubbleColorPreset = nil
   -- hudStyle replaces the old nativeChrome flag, which stays saved for
   -- older addon versions after a downgrade.
   if accountState.settings.hudStyle == nil then
@@ -90,7 +133,7 @@ function Bootstrap.Initialize(factory, options)
   if Fonts.SetFontColor then
     Fonts.SetFontColor(accountState.settings.fontColor or "default")
   end
-  local themePresetKey = accountState.settings.themePreset or (Theme.DEFAULT_PRESET or "wow_default")
+  local themePresetKey = accountState.settings.themePreset or (Theme.DEFAULT_PRESET or "nightfall")
   if Theme.ResolvePreset then
     local resolvedKey = Theme.ResolvePreset(themePresetKey)
     themePresetKey = resolvedKey or themePresetKey

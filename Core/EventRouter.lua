@@ -266,7 +266,7 @@ local function handleReactionMetadata(state, payload, isBattleNet)
     return nil
   end
   local now = state.now and state.now() or 0
-  -- Any well-formed WMRX payload proves the sender runs the addon.
+  -- Any well-formed SUSRX payload proves the sender runs the addon.
   LivePresence.RecordPeer(state, conversationKey)
   if replyLink ~= nil then
     if MessageReplies.ApplyLink(state, conversationKey, replyLink, now) then

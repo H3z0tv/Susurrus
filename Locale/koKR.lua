@@ -367,7 +367,6 @@ local Korean = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "요청",
   ["Put whispers from strangers in Requests"] = "낯선 사람의 귓속말을 요청으로 보내기",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "친구, 길드원, 파티원이 아닌 플레이어의 귓속말은 요청 탭에서 조용히 기다립니다. 소리, 팝업, 알림 숫자가 없습니다.",
   ["Not a friend, guildmate or group member."] = "친구, 길드원 또는 파티원이 아닙니다.",
   ["Accept"] = "수락",
   ["Delete"] = "삭제",
@@ -475,6 +474,18 @@ local Korean = {
   ["%d older messages were skipped because of your Message Retention setting."] = "메시지 보존 설정 때문에 오래된 메시지 %d개를 건너뛰었습니다.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "기록이 매우 커서 각 대화의 최신 메시지 50개만 포함되었습니다.",
   ["Could not create the export."] = "내보내기를 만들 수 없습니다.",
+  ["Layout"] = "레이아웃",
+  ["Names"] = "이름",
+  ["Portraits"] = "초상화",
+  ["Compact"] = "간결",
+  ["The full chat list with names, and messages without portraits."] = "이름이 보이는 전체 대화 목록과 초상화 없는 메시지.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "좁은 대화 아이콘 열과 각 메시지 묶음 앞의 직업 초상화.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "좁은 대화 아이콘 열, 창 위쪽의 탭, 오른쪽의 메시지 시간.",
+  ["Reload the interface now to apply the new layout?"] = "새 레이아웃을 적용하려면 지금 인터페이스를 다시 불러올까요?",
+  ["Pick a layout, fonts, size and window opacity."] = "레이아웃, 글꼴, 크기 및 창 불투명도를 고릅니다.",
+  ["Notify for message requests"] = "메시지 요청 알림",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "요청에 온 귓속말도 일반 귓속말처럼 소리, 미리보기, 아이콘 배지가 표시됩니다. 끄면 요청이 조용히 기다립니다.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "친구, 길드원, 파티원이 아닌 플레이어의 귓속말은 요청 탭으로 갑니다.",
 }
 
 ns.Locale_koKR = Korean

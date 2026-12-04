@@ -27,8 +27,8 @@ function Schema.NewCharacterState()
       height = 560,
       contactsWidth = 300,
       -- Contacts pane collapsed to the icon rail (contactsWidth stays the
-      -- expanded width to return to).
-      contactsCollapsed = false,
+      -- expanded width to return to). The 0.3.0 look starts on the rail.
+      contactsCollapsed = true,
       minimized = false,
     },
     icon = { anchorPoint = "CENTER", relativePoint = "CENTER", x = 0, y = 0 },
@@ -37,6 +37,7 @@ function Schema.NewCharacterState()
     -- Last-selected Whispers/Groups tab mode, persisted per character.
     -- (showGroupChats is account-wide — lives in accountState.settings.)
     contactsTabMode = "whispers",
+    designVersion = 3,
   }
 end
 

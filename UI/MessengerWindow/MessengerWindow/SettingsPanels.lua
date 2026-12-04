@@ -117,6 +117,7 @@ function SettingsPanels.Create(factory, options)
         hudStyle = settingsConfig.hudStyle,
         showPlayerLevels = settingsConfig.showPlayerLevels,
         animationsEnabled = settingsConfig.animationsEnabled,
+        chatLayout = settingsConfig.chatLayout,
       },
     },
     {
@@ -141,6 +142,7 @@ function SettingsPanels.Create(factory, options)
         autoOpenIncoming = settingsConfig.autoOpenIncoming,
         autoOpenOutgoing = settingsConfig.autoOpenOutgoing,
         requestsInbox = settingsConfig.requestsInbox,
+        notifyRequests = settingsConfig.notifyRequests,
         shareTypingStatus = settingsConfig.shareTypingStatus,
         shareReadReceipts = settingsConfig.shareReadReceipts,
         showInviteLink = settingsConfig.showInviteLink,

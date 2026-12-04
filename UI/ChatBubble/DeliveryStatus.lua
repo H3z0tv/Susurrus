@@ -66,8 +66,9 @@ function DeliveryStatus.Hide(frame)
   end
 end
 
--- Places the status left of `anchor`. Returns true when a status shows.
--- options: chatLocked, onMessageAction(message, action), persistentFactory
+-- Places the status left of `anchor` (right of it with options.placeAfter).
+-- Returns true when a status shows.
+-- options: chatLocked, onMessageAction(message, action), persistentFactory, placeAfter
 function DeliveryStatus.ApplyHeader(frame, message, anchor, options)
   local status = OutgoingDelivery.Status(message)
   local factory = options and options.persistentFactory
@@ -89,7 +90,11 @@ function DeliveryStatus.ApplyHeader(frame, message, anchor, options)
   paint(button, false)
   button:SetSize(label:GetStringWidth() + BUTTON_TEXT_PAD, BUTTON_HEIGHT)
   button:ClearAllPoints()
-  button:SetPoint("RIGHT", anchor, "LEFT", -Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+  if options.placeAfter then
+    button:SetPoint("LEFT", anchor, "RIGHT", Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+  else
+    button:SetPoint("RIGHT", anchor, "LEFT", -Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+  end
   button:Show()
   return true
 end

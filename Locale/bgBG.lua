@@ -366,7 +366,6 @@ local Bulgarian = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "Заявки",
   ["Put whispers from strangers in Requests"] = "Шепоти от непознати в „Заявки“",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "Шепотите от играчи, които не са ваши приятели, членове на гилдията или групата, чакат тихо в раздел „Заявки“: без звук, без изскачащ прозорец, без значка.",
   ["Not a friend, guildmate or group member."] = "Не е приятел, член на гилдията или групата.",
   ["Accept"] = "Приеми",
   ["Delete"] = "Изтрий",
@@ -475,6 +474,18 @@ local Bulgarian = {
   ["%d older messages were skipped because of your Message Retention setting."] = "%d по-стари съобщения бяха пропуснати заради настройката за съхранение на съобщенията.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "Историята ви е много голяма, затова са включени само най-новите 50 съобщения от всеки чат.",
   ["Could not create the export."] = "Експортът не можа да бъде създаден.",
+  ["Layout"] = "Оформление",
+  ["Names"] = "Имена",
+  ["Portraits"] = "Портрети",
+  ["Compact"] = "Компактно",
+  ["The full chat list with names, and messages without portraits."] = "Пълният списък с чатове с имена и съобщения без портрети.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "Тясна колона с икони на чатовете и портрет на класа в началото на всеки блок съобщения.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "Тясна колона с икони на чатовете, раздели над прозореца и часове вдясно.",
+  ["Reload the interface now to apply the new layout?"] = "Да се презареди ли интерфейсът сега, за да се приложи новото оформление?",
+  ["Pick a layout, fonts, size and window opacity."] = "Изберете оформление, шрифтове, размер и прозрачност на прозореца.",
+  ["Notify for message requests"] = "Известия за заявки за съобщения",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "Шепот в „Заявки“ пуска звук, показва известие и се брои на значката, като всеки шепот. Изключете, за да чакат заявките тихо.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "Шепотите от играчи, които не са ваши приятели, от гилдията или групата, отиват в раздела „Заявки“.",
 }
 
 ns.Locale_bgBG = Bulgarian

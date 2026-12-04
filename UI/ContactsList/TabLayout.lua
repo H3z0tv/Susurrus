@@ -36,13 +36,18 @@ end
 -- Tabs hanging below the window: returns applyClamp(shown), which extends
 -- the window's screen clamp down by hangHeight while they show. The window's
 -- own insets are kept and restored when they hide.
-function TabLayout.BindClamp(window, hangHeight)
+-- onTop: the tabs stand above the window, so the top edge grows instead.
+function TabLayout.BindClamp(window, hangHeight, onTop)
   if not (window.SetClampRectInsets and window.GetClampRectInsets) then
     return function(_shown) end
   end
   local left, right, top, bottom = window:GetClampRectInsets()
   return function(shown)
-    window:SetClampRectInsets(left, right, top, shown and bottom - hangHeight or bottom)
+    if onTop then
+      window:SetClampRectInsets(left, right, shown and top + hangHeight or top, bottom)
+    else
+      window:SetClampRectInsets(left, right, top, shown and bottom - hangHeight or bottom)
+    end
   end
 end
 

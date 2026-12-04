@@ -11,13 +11,13 @@ local Store = ns.ConversationStore or require("Susurrus.Model.ConversationStore"
 -- Locally an outgoing message carries replyTo = { id, wireId, direction,
 -- author, snippet }. The whisper itself stays plain text, so a recipient
 -- without the addon sees exactly what was typed. A recipient with the addon
--- also gets a "reply link" on the WMRX prefix, reusing the message wire ids
+-- also gets a "reply link" on the SUSRX prefix, reusing the message wire ids
 -- the identity payload (1|I|<wireId>|<fp>) already established:
 --
 --   1|Q|<wireId of the reply>|<wireId of the quoted message>|<M|Y>
 --
 -- M = the quoted message is the sender's own, Y = it is the recipient's.
--- Older versions decode WMRX with the reaction and presence decoders only;
+-- Older versions decode SUSRX with the reaction and presence decoders only;
 -- both reject kind "Q", and the payload is then dropped silently.
 local MessageReplies = {}
 

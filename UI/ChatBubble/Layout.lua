@@ -17,9 +17,15 @@ local ReplyQuote = ns.ChatBubbleReplyQuote or require("Susurrus.UI.ChatBubble.Re
 local RowReuse = ns.ChatBubbleRowReuse or require("Susurrus.UI.ChatBubble.RowReuse")
 local BubbleColors = ns.ThemeBubbleColors or require("Susurrus.UI.Theme.BubbleColors")
 local TimeFormat = ns.TimeFormat or require("Susurrus.Util.TimeFormat")
+local MessageStyle = ns.ChatBubbleMessageStyle or require("Susurrus.UI.ChatBubble.MessageStyle")
+local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
 
 local Layout = {}
 Layout.MESSAGE_EDGE_INSET = Theme.LAYOUT.MESSAGE_EDGE_INSET
+-- Lines style: the text lines up under the sender name, with a little room
+-- for the mention highlight.
+Layout.LINE_PADDING_H = 2
+Layout.LINE_PADDING_V = 2
 
 local BUBBLE_SPACING = Theme.LAYOUT.BUBBLE_SPACING
 local BUBBLE_GROUP_SPACING = Theme.LAYOUT.BUBBLE_GROUP_SPACING
@@ -36,6 +42,8 @@ local lookFontColor
 local lookBubblePreset
 local lookTimeFormat
 local lookTimeSource
+local lookMessageStyle
+local lookChatLayout
 
 local function isDifferentDay(previousMessage, message)
   if previousMessage == nil then
@@ -54,10 +62,10 @@ local function placeBubble(frame, contentFrame, message, paneWidth, yOffset)
 
   if message.kind == "system" then
     frame:SetPoint("TOP", contentFrame, "TOPLEFT", paneWidth / 2, -yOffset)
-  elseif message.direction == "out" then
+  elseif message.direction == "out" and not MessageStyle.IsLines() then
     frame:SetPoint("TOPRIGHT", contentFrame, "TOPRIGHT", -Layout.MESSAGE_EDGE_INSET, -yOffset)
   else
-    frame:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", Layout.MESSAGE_EDGE_INSET, -yOffset)
+    frame:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", ChatLayout.EdgeInset(Layout.MESSAGE_EDGE_INSET), -yOffset)
   end
 end
 
@@ -96,7 +104,11 @@ function Layout.GetGeometryRevision()
   local fontColor = Fonts.GetFontColorRGBA()
   local bubblePreset = BubbleColors.GetPreset()
   local timeFormat, timeSource = TimeFormat.GetConfig()
-  if lookFontColor ~= fontColor or lookBubblePreset ~= bubblePreset or lookTimeFormat ~= timeFormat or lookTimeSource ~= timeSource then
+  local messageStyle = MessageStyle.Get()
+  local chatLayout = ChatLayout.Get()
+  if lookFontColor ~= fontColor or lookBubblePreset ~= bubblePreset or lookTimeFormat ~= timeFormat or lookTimeSource ~= timeSource or lookMessageStyle ~= messageStyle or lookChatLayout ~= chatLayout then
+    lookMessageStyle = messageStyle
+    lookChatLayout = chatLayout
     geometryRevision = geometryRevision + 1
     lookFontColor = fontColor
     lookBubblePreset = bubblePreset
@@ -109,9 +121,11 @@ end
 -- hasUnreadDivider: the row opens with the "New messages" divider.
 function Layout.EstimateRowHeight(previousMessage, message, paneWidth, isFirst, hasUnreadDivider)
   local kind = message.kind or "user"
-  local paddingHorizontal = kind == "system" and 8 or Theme.LAYOUT.BUBBLE_PADDING_H
-  local paddingVertical = kind == "system" and 4 or Theme.LAYOUT.BUBBLE_PADDING_V
-  local textWidth = math.max(paneWidth * Theme.LAYOUT.BUBBLE_MAX_WIDTH_PCT - paddingHorizontal * 2, 1)
+  local lines = MessageStyle.IsLines() and kind ~= "system"
+  local paddingHorizontal = kind == "system" and 8 or (lines and Layout.LINE_PADDING_H or Theme.LAYOUT.BUBBLE_PADDING_H)
+  local paddingVertical = kind == "system" and 4 or (lines and Layout.LINE_PADDING_V or Theme.LAYOUT.BUBBLE_PADDING_V)
+  local widthPct = lines and MessageStyle.LINE_MAX_WIDTH_PCT or Theme.LAYOUT.BUBBLE_MAX_WIDTH_PCT
+  local textWidth = math.max(paneWidth * widthPct - paddingHorizontal * 2, 1)
   local fontSize = type(Fonts.GetFontSize) == "function" and Fonts.GetFontSize() or DEFAULT_FONT_SIZE
   local estimatedLineHeight = fontSize + FONT_LINE_HEIGHT_OFFSET
   local charactersPerLine = math.max(math.floor(textWidth / ESTIMATED_GLYPH_WIDTH), 1)
@@ -178,8 +192,11 @@ local function layoutMessage(pooledFactory, factory, contentFrame, messages, ind
     yOffset = yOffset + (grouped and BUBBLE_SPACING or BUBBLE_GROUP_SPACING)
   end
 
-  local showIcon = not grouped and message.kind ~= "system"
-  if showIcon then
+  -- Each block of messages opens with its name line; the portrait beside it
+  -- shows only in the Portraits layout.
+  local showLabel = not grouped and message.kind ~= "system"
+  local showIcon = showLabel and ChatLayout.ShowPortraits()
+  if showLabel then
     local labelOptions = contentFrame._wmLabelOptions
     if labelOptions == nil then
       labelOptions = {}

@@ -10,6 +10,8 @@ local DeliveryStatus = ns.ChatBubbleDeliveryStatus or require("Susurrus.UI.ChatB
 local DisplayName = ns.DisplayName or require("Susurrus.Util.DisplayName")
 local LevelColor = ns.LevelColor or require("Susurrus.UI.LevelColor")
 local PlayerMenuClick = ns.ChatBubblePlayerMenuClick or require("Susurrus.UI.ChatBubble.PlayerMenuClick")
+local MessageStyle = ns.ChatBubbleMessageStyle or require("Susurrus.UI.ChatBubble.MessageStyle")
+local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
 local setFontObject = UIHelpers.setFontObject
 local setTextColor = UIHelpers.setTextColor
 
@@ -71,7 +73,57 @@ function SenderLabel.CreateSenderLabel(factory, contentFrame, message, paneWidth
   setTextColor(timeFS, Theme.COLORS.text_timestamp)
   timeFS:SetText(timeStr)
 
-  if message.direction == "out" then
+  if message.direction == "out" and MessageStyle.IsLines() then
+    -- Lines style: "You", your other character's name, the time, then the
+    -- delivery status or "Seen", all from the left like incoming messages.
+    local inset = ChatLayout.EdgeInset(Theme.LAYOUT.MESSAGE_EDGE_INSET)
+    local timesRight = ChatLayout.TimesOnRight()
+    nameFS:SetText(Localization.Text("You"))
+    setTextColor(nameFS, Theme.COLORS.text_primary)
+    nameFS:SetPoint("LEFT", frame, "LEFT", inset, 0)
+    local anchor = nameFS
+    local currentPlayerName
+    if type(_G.UnitName) == "function" then
+      local ok, name = pcall(_G.UnitName, "player")
+      if ok and type(name) == "string" and name ~= "" then
+        currentPlayerName = name
+      end
+    end
+    if type(message.senderName) == "string" and message.senderName ~= "" and currentPlayerName and currentPlayerName ~= message.senderName then
+      local charnameFS = ensureFontString(frame, "_wmSenderCharnameFS")
+      setFontObject(charnameFS, Theme.FONTS.message_time)
+      setTextColor(charnameFS, Theme.TAG_GOLD)
+      charnameFS:SetText("- " .. message.senderName)
+      charnameFS:SetPoint("LEFT", nameFS, "RIGHT", 4, 0)
+      anchor = charnameFS
+    else
+      hideCached(frame, "_wmSenderCharnameFS")
+    end
+    hideCached(frame, "_wmSenderTagFS")
+    -- Compact layout: the time sits on the right edge and the status or
+    -- "Seen" follows the name instead.
+    local statusAnchor = timeFS
+    if timesRight then
+      timeFS:SetPoint("RIGHT", frame, "RIGHT", -inset, 0)
+      statusAnchor = anchor
+    else
+      timeFS:SetPoint("LEFT", anchor, "RIGHT", Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+    end
+    local statusOptions = options
+    statusOptions.placeAfter = true
+    local hasStatus = DeliveryStatus.ApplyHeader(frame, message, statusAnchor, statusOptions)
+    statusOptions.placeAfter = nil
+    if options.showSeen and not hasStatus then
+      local seenFS = ensureFontString(frame, "_wmSenderSeenFS")
+      setFontObject(seenFS, Theme.FONTS.message_time)
+      setTextColor(seenFS, Theme.COLORS.online or Theme.COLORS.text_secondary)
+      seenFS:SetText(Localization.Text("Seen"))
+      seenFS:SetPoint("LEFT", statusAnchor, "RIGHT", Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+    else
+      hideCached(frame, "_wmSenderSeenFS")
+    end
+    frame:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", 0, -yOffset)
+  elseif message.direction == "out" then
     nameFS:SetText(Localization.Text("You"))
 
     -- Cross-character outgoing: append a gold "· <CharName>" suffix that
@@ -129,7 +181,8 @@ function SenderLabel.CreateSenderLabel(factory, contentFrame, message, paneWidth
       nameFS:SetText(displayName)
     end
     UIHelpers.applyClassColor(nameFS, message.classTag or options.senderFallbackClassTag, Theme.COLORS.text_secondary)
-    nameFS:SetPoint("LEFT", frame, "LEFT", Theme.LAYOUT.MESSAGE_EDGE_INSET, 0)
+    local inset = MessageStyle.IsLines() and ChatLayout.EdgeInset(Theme.LAYOUT.MESSAGE_EDGE_INSET) or Theme.LAYOUT.MESSAGE_EDGE_INSET
+    nameFS:SetPoint("LEFT", frame, "LEFT", inset, 0)
 
     -- Incoming labels never show the cross-char suffix; hide it if this
     -- pooled frame previously rendered an outgoing cross-char message.
@@ -148,7 +201,11 @@ function SenderLabel.CreateSenderLabel(factory, contentFrame, message, paneWidth
       hideCached(frame, "_wmSenderTagFS")
     end
 
-    timeFS:SetPoint("LEFT", channelAnchor, "RIGHT", Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+    if MessageStyle.IsLines() and ChatLayout.TimesOnRight() then
+      timeFS:SetPoint("RIGHT", frame, "RIGHT", -inset, 0)
+    else
+      timeFS:SetPoint("LEFT", channelAnchor, "RIGHT", Theme.LAYOUT.MESSAGE_TIMESTAMP_GAP, 0)
+    end
     frame:SetPoint("TOPLEFT", contentFrame, "TOPLEFT", 0, -yOffset)
   end
 

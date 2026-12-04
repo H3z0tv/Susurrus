@@ -36,12 +36,10 @@ function Hud.RetailAvailable()
 end
 
 -- The style a saved choice would actually run as on this client.
+-- 0.3.0: the messenger has one look, its own window style, so every saved
+-- choice runs as "off". The Native WoW HUD styles are gone.
 function Hud.Resolve(style)
-  local nextStyle = STYLES[style] and style or "off"
-  if nextStyle == "retail" and not Hud.RetailAvailable() then
-    nextStyle = "classic"
-  end
-  return nextStyle
+  return "off"
 end
 
 -- The style new installs and Reset to Defaults use: Off, the messenger's
@@ -50,9 +48,9 @@ function Hud.DefaultStyle()
   return "off"
 end
 
--- The theme that goes with DefaultStyle: Midnight.
+-- The theme that goes with DefaultStyle: Nightfall (the 0.3.0 look).
 function Hud.DefaultPreset()
-  return Presets.WOW_DEFAULT
+  return Presets.NIGHTFALL
 end
 
 function Hud.Configure(style)

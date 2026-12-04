@@ -14,6 +14,7 @@ ToggleSpecs.DEFAULTS = {
   autoOpenIncoming = false,
   autoOpenOutgoing = true,
   requestsInbox = true,
+  notifyRequests = true,
   shareTypingStatus = true,
   shareReadReceipts = true,
   showInviteLink = true,
@@ -77,8 +78,20 @@ function ToggleSpecs.Build(config, onChange)
       tooltipLines = {
         text("Put whispers from strangers in Requests"),
         text(
-          "Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."
+          "Whispers from players who are not your friends, guildmates or group members go to a Requests tab."
         ),
+      },
+    },
+    {
+      key = "notifyRequests",
+      labelKey = "Notify for message requests",
+      initial = config.notifyRequests ~= false,
+      onChange = function(value)
+        onChange("notifyRequests", value)
+      end,
+      tooltipLines = {
+        text("Notify for message requests"),
+        text("A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."),
       },
     },
     {

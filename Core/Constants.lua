@@ -4,7 +4,7 @@ if type(ns) ~= "table" then
 end
 
 local Constants = {
-  VERSION = "0.2.6",
+  VERSION = "0.3.2",
   AUTHOR = "H3z0",
   CREDIT = "Susurrus Chat by H3z0",
 

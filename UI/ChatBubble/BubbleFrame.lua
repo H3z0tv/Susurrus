@@ -13,6 +13,7 @@ local Hyperlinks = ns.UIHyperlinks or require("Susurrus.UI.Hyperlinks")
 local MessageReactions = ns.MessageReactions or require("Susurrus.Model.MessageReactions")
 local ReactionAssets = ns.ChatBubbleReactionAssets or require("Susurrus.UI.ChatBubble.ReactionAssets")
 local ReactionBadge = ns.ChatBubbleReactionBadge or require("Susurrus.UI.ChatBubble.ReactionBadge")
+local MessageStyle = ns.ChatBubbleMessageStyle or require("Susurrus.UI.ChatBubble.MessageStyle")
 local setFontObject = UIHelpers.setFontObject
 local setTextColor = UIHelpers.setTextColor
 
@@ -35,6 +36,9 @@ local function reactionsAllowed(message, canReact)
 end
 
 -- How far a HUD bubble's border moves from its fill colour toward white.
+local LINE_PADDING_H = 2
+local LINE_PADDING_V = 2
+local MENTION_LINE_ALPHA = 0.35
 local NATIVE_BORDER_LIGHTEN = 0.35
 
 local function applyBubbleColor(frame, colorTable, alphaScale)
@@ -157,15 +161,17 @@ function BubbleFrame.CreateBubble(factory, parent, message, options)
     displayText = MentionHighlight.Apply(displayText)
   end
 
-  local pH = Theme.LAYOUT.BUBBLE_PADDING_H
-  local pV = Theme.LAYOUT.BUBBLE_PADDING_V
-  local maxBubbleWidth = paneWidth * Theme.LAYOUT.BUBBLE_MAX_WIDTH_PCT
+  -- Lines style: no bubble behind the text, every message on the left.
+  local lines = MessageStyle.IsLines() and kind ~= "system"
+  local pH = lines and LINE_PADDING_H or Theme.LAYOUT.BUBBLE_PADDING_H
+  local pV = lines and LINE_PADDING_V or Theme.LAYOUT.BUBBLE_PADDING_V
+  local maxBubbleWidth = paneWidth * (lines and MessageStyle.LINE_MAX_WIDTH_PCT or Theme.LAYOUT.BUBBLE_MAX_WIDTH_PCT)
 
   if kind == "system" then
     pH = 8
     pV = 4
   end
-  if Hud.IsOn() then
+  if Hud.IsOn() and not lines then
     pH = pH + Theme.LAYOUT.NATIVE_BORDER_INSET
     pV = pV + Theme.LAYOUT.NATIVE_BORDER_INSET
   end
@@ -221,7 +227,21 @@ function BubbleFrame.CreateBubble(factory, parent, message, options)
     -- Channel context: muted version of incoming bubble
     setFontObject(textFS, Theme.FONTS.message_text)
     setTextColor(textFS, fontColorOverride or Theme.COLORS.text_received)
-    applyBubbleColor(frame, Theme.COLORS.bg_bubble_in, 0.55)
+    applyBubbleColor(frame, Theme.COLORS.bg_bubble_in, lines and 0 or 0.55)
+  elseif lines then
+    -- No fill; a mention keeps a soft highlight so it still stands out.
+    setFontObject(textFS, Theme.FONTS.message_text)
+    local unsent = direction == "out" and OutgoingDelivery.Status(message) ~= nil
+    local color = fontColorOverride or Theme.COLORS.text_received
+    if unsent then
+      color = Theme.COLORS.text_secondary
+    end
+    setTextColor(textFS, color)
+    if message.mention and direction ~= "out" then
+      applyBubbleColor(frame, BubbleColors.MentionColor(), MENTION_LINE_ALPHA)
+    else
+      applyBubbleColor(frame, Theme.COLORS.bg_bubble_in, 0)
+    end
   elseif direction == "out" then
     setFontObject(textFS, Theme.FONTS.message_text)
     setTextColor(textFS, fontColorOverride or Theme.COLORS.text_sent)
@@ -319,6 +339,7 @@ function BubbleFrame.CreateBubble(factory, parent, message, options)
     iconOptions.fallbackClassTag = options.fallbackClassTag
     iconOptions.iconFactory = options.iconFactory
     iconOptions.openPlayerMenu = options.openPlayerMenu
+    iconOptions.alignLeft = lines
     local bubbleIcon = BubbleIcon.CreateIcon(options.iconFactory or factory, parent, frame, message, direction, iconOptions)
     icon = bubbleIcon.texture
     iconFrame = bubbleIcon.frame

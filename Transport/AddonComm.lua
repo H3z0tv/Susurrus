@@ -16,9 +16,11 @@ local ChannelType = ns.ChannelType or require("Susurrus.Model.Identity.ChannelTy
 
 local AddonComm = {}
 
--- Wire prefixes; older addon versions speak these, so never rename them.
-AddonComm.PREFIX_REACTION = "WMRX"
-AddonComm.PREFIX_QUEST_LINK = "WMQL"
+-- Wire prefixes, Susurrus's own since 0.3.1 (the older ones were shared with
+-- another addon, whose users then looked like Susurrus users). Never rename
+-- these again: every Susurrus from 0.3.1 on relies on them.
+AddonComm.PREFIX_REACTION = "SUSRX"
+AddonComm.PREFIX_QUEST_LINK = "SUSQL"
 
 local MAX_PAYLOAD_BYTES = 255
 

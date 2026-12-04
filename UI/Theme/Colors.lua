@@ -11,7 +11,7 @@ if type(ThemePresets) ~= "table" or type(ThemePresets.Get) ~= "function" then
   error("ThemePresets module not available")
 end
 
-local Colors = ThemePresets.Get(ThemePresets.WOW_DEFAULT) or {}
+local Colors = ThemePresets.Get(ThemePresets.NIGHTFALL) or {}
 
 ns.ThemeColors = Colors
 return Colors

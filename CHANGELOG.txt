@@ -1,5 +1,22 @@
 Susurrus Chat by H3z0
 
+Susurrus 0.3.2 (2026-12-03)
+- Message requests now notify you like any whisper: sound, pop-up and a count on the icon badge. New switch in Settings > Whispers: Notify for message requests (on by default). Turn it off to let requests wait quietly in the Requests tab.
+
+Susurrus 0.3.1 (2026-11-29)
+- Fixed: players who don't have Susurrus could show as "Uses SC" in the chat header. Susurrus now talks only to other Susurrus users.
+- Typing, Seen, reactions and reply links now work only between players on Susurrus 0.3.1 or newer. Ask your friends to update.
+- Existing "Uses SC" marks are cleared once. They come back as soon as a friend on Susurrus 0.3.1 types, reacts or reads your message.
+- New icons for New whisper (pencil on a page), What's New (sparkles) and Quick replies (message with text lines), matching the smiley on the emoji button.
+
+Susurrus 0.3.0 (2026-11-25)
+- New look for the messenger. Messages sit in clean lines on the left under each sender's name, with no bubbles, and your own messages show as You.
+- Three layouts in Settings > Appearance > Layout. Names: the full chat list with names. Portraits (default): a slim column of chat icons and a class portrait at the start of each block of messages. Compact: the icon column, tabs on top of the window and message times on the right. Changing the layout asks to reload the interface.
+- One theme, Nightfall: near-black with a blue accent. The older themes (Midnight, Shadowlands, Draenor, Pandaria, Azeroth), chat bubbles, bubble colors and the Native WoW HUD window styles are removed.
+- The emoji button now uses a simple line smiley that matches the other buttons and turns blue on hover.
+- In the icon column, drag the line between the icons and the chat to the right to open the full list.
+- Your fonts, font size, window scale and opacity settings are kept.
+
 Susurrus 0.2.6 (2026-11-06)
 - Susurrus is now All Rights Reserved. The LICENSE file, the README and the addon info are updated. Nothing changes in how the addon works.
 

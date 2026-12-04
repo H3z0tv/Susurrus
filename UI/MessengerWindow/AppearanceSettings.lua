@@ -11,7 +11,6 @@ local ButtonSelector = ns.MessengerWindowButtonSelector or require("Susurrus.UI.
 local DropdownSelector = ns.MessengerWindowDropdownSelector or require("Susurrus.UI.MessengerWindow.AppearanceSettings.DropdownSelector")
 local Options = ns.AppearanceSettingsOptions or require("Susurrus.UI.MessengerWindow.AppearanceSettings.Options")
 local Localization = ns.Localization or require("Susurrus.Locale.Localization")
-local Hud = ns.Hud or require("Susurrus.UI.Theme.Hud")
 
 local AppearanceSettings = {}
 
@@ -53,7 +52,7 @@ function AppearanceSettings.Create(factory, parent, config, options)
 
   local header = SettingsControls.CreateHeader(frame, {
     title = text("Appearance"),
-    hint = text("Customize theme presets, fonts, and window opacity."),
+    hint = text("Pick a layout, fonts, size and window opacity."),
   })
   local hint = header.hint
 
@@ -93,23 +92,14 @@ function AppearanceSettings.Create(factory, parent, config, options)
     })
   end
 
-  local hudDefault = Hud.DefaultStyle()
-  local presetDefault = Hud.DefaultPreset()
-  local hudStyleSelector = panel:bind(
-    sel(text("Native WoW HUD"), Options.BuildHudStyleOptions(), hudDefault, config.hudStyle or hudDefault, function(v)
-      onChange("hudStyle", v)
+  local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
+  local layoutSelector = panel:bind(
+    sel(text("Layout"), Options.BuildLayoutOptions(), ChatLayout.DEFAULT, ChatLayout.Normalize(config.chatLayout), function(v)
+      onChange("chatLayout", v)
     end),
-    { type = "selector", key = "hudStyle", default = hudDefault }
+    { type = "selector", key = "chatLayout", default = ChatLayout.DEFAULT }
   )
-  hudStyleSelector.row:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, gap)
-
-  local themePresetSelector = panel:bind(
-    sel(text("Theme Preset"), Options.BuildThemePresetOptions(), presetDefault, config.themePreset or presetDefault, function(v)
-      onChange("themePreset", v)
-    end),
-    { type = "selector", key = "themePreset", default = presetDefault }
-  )
-  themePresetSelector.row:SetPoint("TOPLEFT", hudStyleSelector.row, "BOTTOMLEFT", 0, gap)
+  layoutSelector.row:SetPoint("TOPLEFT", hint, "BOTTOMLEFT", 0, gap)
 
   local windowScaleRow = panel:bind(
     slider(text("Window Scale"), 0.75, 1.50, 0.05, config.windowScale or DEFAULTS.windowScale, pctFormat, function(v)
@@ -117,7 +107,7 @@ function AppearanceSettings.Create(factory, parent, config, options)
     end, true),
     { type = "slider", key = "windowScale", default = DEFAULTS.windowScale }
   )
-  windowScaleRow.row:SetPoint("TOPLEFT", themePresetSelector.row, "BOTTOMLEFT", 0, gap)
+  windowScaleRow.row:SetPoint("TOPLEFT", layoutSelector.row, "BOTTOMLEFT", 0, gap)
 
   local fontSelector = panel:bind(
     DropdownSelector.Create(factory, frame, {
@@ -163,21 +153,6 @@ function AppearanceSettings.Create(factory, parent, config, options)
   )
   fontColorSelector.row:SetPoint("TOPLEFT", fontOutlineSelector.row, "BOTTOMLEFT", 0, gap)
 
-  local bubbleColorSelector = panel:bind(
-    sel(
-      text("Bubble Colors"),
-      Options.BuildBubbleColorOptions(),
-      DEFAULTS.bubbleColorPreset,
-      config.bubbleColorPreset or DEFAULTS.bubbleColorPreset,
-      function(v)
-        onChange("bubbleColorPreset", v)
-      end,
-      { maxPerRow = 3 }
-    ),
-    { type = "selector", key = "bubbleColorPreset", default = DEFAULTS.bubbleColorPreset }
-  )
-  bubbleColorSelector.row:SetPoint("TOPLEFT", fontColorSelector.row, "BOTTOMLEFT", 0, gap)
-
   local playerLevelsToggle = panel:bind(
     UIHelpers.createToggleRow(
       factory,
@@ -196,7 +171,7 @@ function AppearanceSettings.Create(factory, parent, config, options)
     ),
     { type = "toggle", key = "showPlayerLevels", default = DEFAULTS.showPlayerLevels }
   )
-  playerLevelsToggle.row:SetPoint("TOPLEFT", bubbleColorSelector.row, "BOTTOMLEFT", 0, gap)
+  playerLevelsToggle.row:SetPoint("TOPLEFT", fontColorSelector.row, "BOTTOMLEFT", 0, gap)
 
   local animationsToggle = panel:bind(
     UIHelpers.createToggleRow(
@@ -264,11 +239,9 @@ function AppearanceSettings.Create(factory, parent, config, options)
 
   local function setLanguage()
     header.title:SetText(text("Appearance"))
-    header.hint:SetText(text("Customize theme presets, fonts, and window opacity."))
-    hudStyleSelector.label:SetText(text("Native WoW HUD"))
-    hudStyleSelector.setOptionsList(Options.BuildHudStyleOptions())
-    themePresetSelector.label:SetText(text("Theme Preset"))
-    themePresetSelector.setOptionsList(Options.BuildThemePresetOptions())
+    header.hint:SetText(text("Pick a layout, fonts, size and window opacity."))
+    layoutSelector.label:SetText(text("Layout"))
+    layoutSelector.setOptionsList(Options.BuildLayoutOptions())
     windowScaleRow.label:SetText(text("Window Scale"))
     fontSelector.label:SetText(text("Font Family"))
     fontSelector.setOptionsList(Options.BuildFontOptions())
@@ -277,8 +250,6 @@ function AppearanceSettings.Create(factory, parent, config, options)
     fontOutlineSelector.setOptionsList(Options.BuildOutlineOptions())
     fontColorSelector.label:SetText(text("Chat Font Color"))
     fontColorSelector.setOptionsList(Options.BuildFontColorOptions())
-    bubbleColorSelector.label:SetText(text("Bubble Colors"))
-    bubbleColorSelector.setOptionsList(Options.BuildBubbleColorOptions())
     playerLevelsToggle.label:SetText(text("Show player levels"))
     animationsToggle.label:SetText(text("Animations"))
     opacityInactiveRow.label:SetText(text("Window Opacity (Inactive)"))
@@ -301,10 +272,8 @@ function AppearanceSettings.Create(factory, parent, config, options)
     refreshLayout = refreshLayout,
     refreshTheme = refreshTheme,
     setLanguage = setLanguage,
-    -- Shows a style on the picker without saving it (a cancelled reload).
-    setHudStyle = function(style)
-      hudStyleSelector.setSelected(style or hudDefault)
-    end,
+    -- No HUD picker since 0.3.0; kept so callers need no check.
+    setHudStyle = function() end,
   }
 end
 

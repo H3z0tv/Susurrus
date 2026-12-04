@@ -367,7 +367,6 @@ local Portuguese = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "Solicitações",
   ["Put whispers from strangers in Requests"] = "Colocar sussurros de desconhecidos em Solicitações",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "Sussurros de jogadores que não são seus amigos, membros da guilda ou do grupo esperam em silêncio na aba Solicitações: sem som, sem pop-up, sem contador.",
   ["Not a friend, guildmate or group member."] = "Não é amigo, membro da guilda nem do grupo.",
   ["Accept"] = "Aceitar",
   ["Delete"] = "Excluir",
@@ -475,6 +474,18 @@ local Portuguese = {
   ["%d older messages were skipped because of your Message Retention setting."] = "%d mensagens mais antigas foram ignoradas por causa da sua configuração de retenção de mensagens.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "Seu histórico é muito grande, então apenas as 50 mensagens mais recentes de cada chat foram incluídas.",
   ["Could not create the export."] = "Não foi possível criar a exportação.",
+  ["Layout"] = "Layout",
+  ["Names"] = "Nomes",
+  ["Portraits"] = "Retratos",
+  ["Compact"] = "Compacto",
+  ["The full chat list with names, and messages without portraits."] = "A lista completa de chats com nomes e mensagens sem retratos.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "Uma coluna fina de ícones de chat e um retrato de classe no início de cada bloco de mensagens.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "Uma coluna fina de ícones de chat, abas acima da janela e horários à direita.",
+  ["Reload the interface now to apply the new layout?"] = "Recarregar a interface agora para aplicar o novo layout?",
+  ["Pick a layout, fonts, size and window opacity."] = "Escolha o layout, as fontes, o tamanho e a opacidade da janela.",
+  ["Notify for message requests"] = "Notificar solicitações de mensagem",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "Um sussurro em Solicitações toca o som, mostra o aviso e conta no selo do ícone, como qualquer sussurro. Desative para que esperem em silêncio.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "Sussurros de jogadores que não são seus amigos, da guilda ou do grupo vão para a aba Solicitações.",
 }
 
 ns.Locale_ptBR = Portuguese

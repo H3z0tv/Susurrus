@@ -82,7 +82,7 @@ function SettingsHandler.Create(options)
     local themeApplied = false
 
     if key == "themePreset" then
-      local fallbackKey = theme.DEFAULT_PRESET or "wow_default"
+      local fallbackKey = theme.DEFAULT_PRESET or "nightfall"
       local presetKey = value or fallbackKey
       persistedValue = presetKey
       if theme.ResolvePreset then
@@ -93,6 +93,19 @@ function SettingsHandler.Create(options)
     end
 
     accountSettings[key] = persistedValue
+    -- The layout decides where the tabs and the chat list are built, so it
+    -- applies after a reload. Cancel keeps it saved for the next one.
+    if key == "chatLayout" then
+      local ChatLayout = ns.ChatLayout or require("Susurrus.UI.Theme.ChatLayout")
+      local ReloadPrompt = ns.ReloadPrompt or require("Susurrus.UI.Shared.ReloadPrompt")
+      local Localization = ns.Localization or require("Susurrus.Locale.Localization")
+      local characterState = runtime.characterState
+      if type(characterState) == "table" and type(characterState.window) == "table" then
+        characterState.window.contactsCollapsed = ChatLayout.StartsCollapsed(persistedValue)
+        characterState.chatLayoutApplied = ChatLayout.Normalize(persistedValue)
+      end
+      ReloadPrompt.Show(Localization.Text("Reload the interface now to apply the new layout?"))
+    end
 
     if key ~= "windowScale" and runtime.store.config[key] ~= nil then
       runtime.store.config[key] = persistedValue
@@ -186,6 +199,9 @@ function SettingsHandler.Create(options)
         runtime.refreshWindow()
       end
     end
+    if key == "notifyRequests" and runtime.refreshWindow then
+      runtime.refreshWindow()
+    end
     if key == "requestsInbox" then
       local window = runtime.window
       if persistedValue ~= true and window and window.getTabMode and window.getTabMode() == "requests" and window.setTabMode then
@@ -219,6 +235,7 @@ function SettingsHandler.Create(options)
         or key == "fontOutline"
         or key == "fontColor"
         or key == "bubbleColorPreset"
+        or key == "chatBubbles"
         or key == "timeFormat"
         or key == "timeSource"
         or key == "interfaceLanguage"

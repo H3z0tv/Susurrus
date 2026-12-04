@@ -367,7 +367,6 @@ local French = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "Demandes",
   ["Put whispers from strangers in Requests"] = "Placer les chuchotements d'inconnus dans Demandes",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "Les chuchotements de joueurs qui ne sont ni vos amis, ni membres de votre guilde ou de votre groupe attendent discrètement dans l'onglet Demandes : pas de son, pas de fenêtre, pas de compteur.",
   ["Not a friend, guildmate or group member."] = "Ni ami, ni membre de la guilde, ni du groupe.",
   ["Accept"] = "Accepter",
   ["Delete"] = "Supprimer",
@@ -475,6 +474,18 @@ local French = {
   ["%d older messages were skipped because of your Message Retention setting."] = "%d anciens messages ont été ignorés à cause de votre réglage de conservation des messages.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "Votre historique est très volumineux : seuls les 50 messages les plus récents de chaque discussion sont inclus.",
   ["Could not create the export."] = "Impossible de créer l'export.",
+  ["Layout"] = "Disposition",
+  ["Names"] = "Noms",
+  ["Portraits"] = "Portraits",
+  ["Compact"] = "Compacte",
+  ["The full chat list with names, and messages without portraits."] = "La liste complète des discussions avec les noms, et des messages sans portraits.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "Une colonne fine d'icônes de discussion, et un portrait de classe au début de chaque bloc de messages.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "Une colonne fine d'icônes de discussion, des onglets au-dessus de la fenêtre et l'heure à droite.",
+  ["Reload the interface now to apply the new layout?"] = "Recharger l'interface maintenant pour appliquer la nouvelle disposition ?",
+  ["Pick a layout, fonts, size and window opacity."] = "Choisissez une disposition, les polices, la taille et l'opacité de la fenêtre.",
+  ["Notify for message requests"] = "Notifier les demandes de message",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "Un chuchotement dans Demandes joue le son, affiche l'aperçu et compte sur le badge de l'icône, comme tout chuchotement. Désactivez pour qu'elles attendent en silence.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "Les chuchotements des joueurs qui ne sont ni vos amis, ni de votre guilde, ni de votre groupe vont dans l'onglet Demandes.",
 }
 
 ns.Locale_frFR = French

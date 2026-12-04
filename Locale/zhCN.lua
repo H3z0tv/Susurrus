@@ -367,7 +367,6 @@ local SimplifiedChinese = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "请求",
   ["Put whispers from strangers in Requests"] = "将陌生人的密语放入请求",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "来自非好友、非公会成员、非队友玩家的密语会安静地留在“请求”标签页：无声音、无弹窗、无计数。",
   ["Not a friend, guildmate or group member."] = "不是好友、公会成员或队友。",
   ["Accept"] = "接受",
   ["Delete"] = "删除",
@@ -475,6 +474,18 @@ local SimplifiedChinese = {
   ["%d older messages were skipped because of your Message Retention setting."] = "由于消息保留设置，已跳过 %d 条较早的消息。",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "你的记录非常大，因此每个聊天只包含最新的 50 条消息。",
   ["Could not create the export."] = "无法创建导出内容。",
+  ["Layout"] = "布局",
+  ["Names"] = "名字",
+  ["Portraits"] = "头像",
+  ["Compact"] = "紧凑",
+  ["The full chat list with names, and messages without portraits."] = "带名字的完整聊天列表，消息不显示头像。",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "窄的聊天图标栏，每组消息开头显示职业头像。",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "窄的聊天图标栏，标签在窗口上方，时间显示在右侧。",
+  ["Reload the interface now to apply the new layout?"] = "现在重新载入界面以应用新布局？",
+  ["Pick a layout, fonts, size and window opacity."] = "选择布局、字体、大小和窗口不透明度。",
+  ["Notify for message requests"] = "消息请求提醒",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "请求中的密语会像普通密语一样播放声音、显示弹窗并计入图标角标。关闭后请求将静默等待。",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "非好友、公会成员或队伍成员的玩家发来的密语会进入请求标签页。",
 }
 
 ns.Locale_zhCN = SimplifiedChinese

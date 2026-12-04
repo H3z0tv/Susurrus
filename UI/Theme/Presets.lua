@@ -5,19 +5,15 @@ end
 
 local Presets = {}
 
-Presets.WOW_DEFAULT = "wow_default"
-Presets.ELVUI_DARK = "elvui_dark"
-Presets.PLUMBER_WARM = "plumber_warm"
-Presets.JADE_DARK = "jade_dark"
-Presets.WOW_NATIVE = "wow_native"
+-- Nightfall is the only look. The old preset names point at it, so code and
+-- saves that still name them get Nightfall.
+Presets.NIGHTFALL = "nightfall"
+Presets.WOW_DEFAULT = Presets.NIGHTFALL
+Presets.WOW_NATIVE = Presets.NIGHTFALL
 
 local Builder = ns.ThemePresetsBuilder or require("Susurrus.UI.Theme.Presets.Builder")
 
-local dataWowDefault = ns.ThemePresetDataWowDefault or require("Susurrus.UI.Theme.Presets.Data.WowDefault")
-local dataElvuiDark = ns.ThemePresetDataElvuiDark or require("Susurrus.UI.Theme.Presets.Data.ElvuiDark")
-local dataPlumberWarm = ns.ThemePresetDataPlumberWarm or require("Susurrus.UI.Theme.Presets.Data.PlumberWarm")
-local dataJadeDark = ns.ThemePresetDataJadeDark or require("Susurrus.UI.Theme.Presets.Data.JadeDark")
-local dataWowNative = ns.ThemePresetDataWowNative or require("Susurrus.UI.Theme.Presets.Data.WowNative")
+local dataNightfall = ns.ThemePresetDataNightfall or require("Susurrus.UI.Theme.Presets.Data.Nightfall")
 
 local tokenRoles = {
   bg_primary = "surface_primary",
@@ -89,19 +85,11 @@ local tokenRoles = {
 }
 
 local presetOrder = {
-  Presets.WOW_DEFAULT,
-  Presets.ELVUI_DARK,
-  Presets.PLUMBER_WARM,
-  Presets.JADE_DARK,
-  Presets.WOW_NATIVE,
+  Presets.NIGHTFALL,
 }
 
 local presetDataFiles = {
-  [Presets.WOW_DEFAULT] = dataWowDefault,
-  [Presets.ELVUI_DARK] = dataElvuiDark,
-  [Presets.PLUMBER_WARM] = dataPlumberWarm,
-  [Presets.JADE_DARK] = dataJadeDark,
-  [Presets.WOW_NATIVE] = dataWowNative,
+  [Presets.NIGHTFALL] = dataNightfall,
 }
 
 local presetData = {}

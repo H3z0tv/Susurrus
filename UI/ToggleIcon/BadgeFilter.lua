@@ -22,10 +22,20 @@ function BadgeFilter.IsGroupChannel(channel)
   return isGroupChannel(channel)
 end
 
--- Muted conversations and message requests keep their own row count but
--- never feed an aggregate badge. A mention breaks through mute.
+-- Muted conversations keep their own row count but never feed an aggregate
+-- badge (a mention breaks through mute). Message requests feed it only while
+-- "Notify for message requests" is on.
+local function requestsNotify()
+  local db = _G.SusurrusDB
+  local settings = type(db) == "table" and db.settings or nil
+  return not (type(settings) == "table" and settings.notifyRequests == false)
+end
+
 local function badgeUnread(contact)
-  if contact.isRequest == true or (contact.muted == true and contact.hasUnreadMention ~= true) then
+  if contact.isRequest == true and not requestsNotify() then
+    return 0
+  end
+  if contact.muted == true and contact.hasUnreadMention ~= true then
     return 0
   end
   return tonumber(contact.unreadCount) or 0

@@ -23,6 +23,7 @@ local Textures = {
   title_whats_new_icon = "Interface\\AddOns\\Susurrus\\Media\\whats_new.png",
   title_mark_read_icon = "Interface\\AddOns\\Susurrus\\Media\\mark_read.png",
   quick_reply_icon = "Interface\\AddOns\\Susurrus\\Media\\quick_reply.png",
+  emote_icon = "Interface\\AddOns\\Susurrus\\Media\\emote.png",
   muted_icon = "Interface\\AddOns\\Susurrus\\Media\\muted.png",
   -- Settings-nav page icons (white on transparent; tinted like the label).
   nav_general_icon = "Interface\\AddOns\\Susurrus\\Media\\nav_general.png",

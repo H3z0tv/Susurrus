@@ -58,7 +58,7 @@ function HudStyleSetting.Apply(accountSettings, style, onDiscard)
       return
     end
     if not Hud.IsOn() and Hud.Resolve(chosen) ~= "off" then
-      accountSettings.themePreset = Presets.WOW_NATIVE
+      accountSettings.themePreset = Presets.NIGHTFALL
     end
     save(accountSettings, chosen)
   end)

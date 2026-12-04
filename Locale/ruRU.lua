@@ -367,7 +367,6 @@ local Russian = {
   -- Requests inbox, last seen, notify when online
   ["Requests"] = "Запросы",
   ["Put whispers from strangers in Requests"] = "Шепот от незнакомцев — во «Запросы»",
-  ["Whispers from players who are not your friends, guildmates or group members wait quietly in a Requests tab: no sound, no pop-up, no badge."] = "Шепот от игроков, которые не являются вашими друзьями, согильдийцами или участниками группы, тихо ждет во вкладке «Запросы»: без звука, всплывающего окна и счетчика.",
   ["Not a friend, guildmate or group member."] = "Не друг, не согильдиец и не участник группы.",
   ["Accept"] = "Принять",
   ["Delete"] = "Удалить",
@@ -475,6 +474,18 @@ local Russian = {
   ["%d older messages were skipped because of your Message Retention setting."] = "Старых сообщений пропущено: %d — из-за настройки срока хранения сообщений.",
   ["Your history is very large, so only the newest 50 messages of each chat are included."] = "История очень большая, поэтому включены только 50 самых новых сообщений каждого чата.",
   ["Could not create the export."] = "Не удалось создать экспорт.",
+  ["Layout"] = "Макет",
+  ["Names"] = "Имена",
+  ["Portraits"] = "Портреты",
+  ["Compact"] = "Компактный",
+  ["The full chat list with names, and messages without portraits."] = "Полный список чатов с именами, сообщения без портретов.",
+  ["A slim column of chat icons, and a class portrait at the start of each block of messages."] = "Узкая колонка значков чатов и портрет класса в начале каждого блока сообщений.",
+  ["A slim column of chat icons, tabs on top of the window and message times on the right."] = "Узкая колонка значков чатов, вкладки над окном и время справа.",
+  ["Reload the interface now to apply the new layout?"] = "Перезагрузить интерфейс сейчас, чтобы применить новый макет?",
+  ["Pick a layout, fonts, size and window opacity."] = "Выберите макет, шрифты, размер и прозрачность окна.",
+  ["Notify for message requests"] = "Уведомлять о запросах",
+  ["A whisper in Requests plays the sound, shows the pop-up and counts on the icon badge, like any whisper. Turn off to let requests wait quietly."] = "Шепот в «Запросах» проигрывает звук, показывает уведомление и учитывается на значке, как любой шепот. Выключите, чтобы запросы ждали тихо.",
+  ["Whispers from players who are not your friends, guildmates or group members go to a Requests tab."] = "Шепот от игроков, которые не являются вашими друзьями, согильдийцами или членами группы, попадает во вкладку «Запросы».",
 }
 
 ns.Locale_ruRU = Russian

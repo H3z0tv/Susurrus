@@ -16,7 +16,7 @@ function BubbleIcon.CreateIcon(factory, parent, bubbleFrame, message, direction,
   local icon = bubbleIcon.texture
 
   local gap = Theme.LAYOUT.BUBBLE_ICON_GAP or 8
-  if direction == "in" then
+  if direction == "in" or options.alignLeft then
     iconFrame:SetPoint("TOPRIGHT", bubbleFrame, "TOPLEFT", -gap, 0)
   else
     iconFrame:SetPoint("TOPLEFT", bubbleFrame, "TOPRIGHT", gap, 0)

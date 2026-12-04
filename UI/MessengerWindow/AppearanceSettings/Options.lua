@@ -21,11 +21,13 @@ local OUTLINE_OPTION_SPECS = {
 -- Azeroth) — they identify the preset to the player, not the underlying
 -- expansion's color palette.
 local PRESET_LABELS = {
-  wow_default = { label = "Midnight", tooltip = "Default colors and contrasts." },
-  elvui_dark = { label = "Shadowlands", tooltip = "Dark UI style inspired by ElvUI." },
-  plumber_warm = { label = "Draenor", tooltip = "Warm tones with softer contrast." },
-  jade_dark = { label = "Pandaria", tooltip = "Dark charcoal with jade accents, inspired by EllesmereUI." },
-  wow_native = { label = "Azeroth", tooltip = "Native WoW colors with gold accents." },
+  nightfall = { label = "Nightfall", tooltip = "Near-black with a blue accent. The default look." },
+}
+
+local LAYOUT_SPECS = {
+  { key = "names", label = "Names", tooltip = "The full chat list with names, and messages without portraits." },
+  { key = "portraits", label = "Portraits", tooltip = "A slim column of chat icons, and a class portrait at the start of each block of messages." },
+  { key = "compact", label = "Compact", tooltip = "A slim column of chat icons, tabs on top of the window and message times on the right." },
 }
 
 local HUD_STYLE_SPECS = {
@@ -57,6 +59,10 @@ local function localizeOptionSpecs(specs)
     }
   end
   return localized
+end
+
+function Options.BuildLayoutOptions()
+  return localizeOptionSpecs(LAYOUT_SPECS)
 end
 
 function Options.BuildFontOptions()
@@ -104,7 +110,7 @@ function Options.BuildHudStyleOptions()
 end
 
 function Options.BuildThemePresetOptions()
-  local keys = Theme.ListPresets and Theme.ListPresets() or { "wow_default", "elvui_dark", "plumber_warm" }
+  local keys = Theme.ListPresets and Theme.ListPresets() or { "nightfall" }
   return SettingsControls.ProjectLabeledOptions(keys, PRESET_LABELS, function(key)
     return { label = key, tooltip = "Theme preset" }
   end, Localization.Text)

@@ -5,7 +5,7 @@
 ## X-License: All Rights Reserved
 ## Category: Chat
 ## IconTexture: Interface\AddOns\Susurrus\Media\icon.png
-## Version: 0.2.6
+## Version: 0.3.2
 ## SavedVariables: SusurrusDB
 ## SavedVariablesPerCharacter: SusurrusCharacterDB
 
@@ -122,11 +122,7 @@ Core/EventRouter.lua
 Core/SlashCommands.lua
 
 UI/Theme/Presets/Builder.lua
-UI/Theme/Presets/Data/WowDefault.lua
-UI/Theme/Presets/Data/ElvuiDark.lua
-UI/Theme/Presets/Data/PlumberWarm.lua
-UI/Theme/Presets/Data/JadeDark.lua
-UI/Theme/Presets/Data/WowNative.lua
+UI/Theme/Presets/Data/Nightfall.lua
 UI/Theme/Presets.lua
 UI/Theme/Colors.lua
 UI/Theme/BubbleColors.lua
@@ -135,6 +131,7 @@ UI/Theme/Layout.lua
 UI/Theme/Textures.lua
 UI/Theme/Theme.lua
 UI/Theme/Hud.lua
+UI/Theme/ChatLayout.lua
 UI/Helpers/Base.lua
 UI/Helpers/Shapes.lua
 UI/Helpers/HoverFade.lua
@@ -156,6 +153,7 @@ UI/Shared/PanelBadge.lua
 UI/Shared/CloseGlyphButton.lua
 UI/Hyperlinks/UrlFormatter.lua
 UI/Hyperlinks/QuestLinkClassic.lua
+UI/ChatBubble/MessageStyle.lua
 UI/ChatBubble/ReactionAssets.lua
 UI/Hyperlinks.lua
 UI/ScrollView/Metrics.lua

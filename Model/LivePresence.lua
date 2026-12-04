@@ -6,8 +6,8 @@ end
 local Store = ns.ConversationStore or require("Susurrus.Model.ConversationStore")
 
 -- Live presence between two Susurrus Chat users: typing indicators and
--- "Seen" receipts. Payloads ride the existing WMRX addon-message prefix, so
--- decoding any WMRX payload also proves the sender runs the addon (a "peer").
+-- "Seen" receipts. Payloads ride the existing SUSRX addon-message prefix, so
+-- decoding any SUSRX payload also proves the sender runs the addon (a "peer").
 --
 -- Wire format (version 1):
 --   1|T|1      typing started        1|T|0   typing stopped

@@ -10,7 +10,7 @@ local ThemeTextures = ns.ThemeTextures or require("Susurrus.UI.Theme.Textures")
 local ThemePresets = ns.ThemePresets or require("Susurrus.UI.Theme.Presets")
 
 local Theme = {}
-Theme.DEFAULT_PRESET = ThemePresets.WOW_DEFAULT or "wow_default"
+Theme.DEFAULT_PRESET = ThemePresets.NIGHTFALL or "nightfall"
 local activePresetKey = Theme.DEFAULT_PRESET
 local function isValidColorToken(token)
   return type(token) == "table"
